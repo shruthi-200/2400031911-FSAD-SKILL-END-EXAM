@@ -1,0 +1,183 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 1048576 bytes for AllocateHeap
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (memory/allocation.inline.hpp:61), pid=9840, tid=0x0000000000000d28
+#
+# JRE version:  (8.0_471) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.471-b09 mixed mode windows-amd64 compressed oops)
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00000256fc27d800):  JavaThread "Unknown thread" [_thread_in_vm, id=3368, stack(0x000000872d800000,0x000000872d900000)]
+
+Stack: [0x000000872d800000,0x000000872d900000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x34c849]
+V  [jvm.dll+0x289bf2]
+V  [jvm.dll+0x28a7c0]
+V  [jvm.dll+0x27e7e5]
+V  [jvm.dll+0x4fad]
+V  [jvm.dll+0x3e978a]
+V  [jvm.dll+0x3ea677]
+V  [jvm.dll+0x3e61f7]
+V  [jvm.dll+0x10534f]
+V  [jvm.dll+0x218cfb]
+V  [jvm.dll+0x249b7a]
+V  [jvm.dll+0x16cb96]
+C  [javaw.exe+0x24b6]
+C  [javaw.exe+0x19ac2]
+C  [KERNEL32.DLL+0x2e8d7]
+C  [ntdll.dll+0x8c48c]
+
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+
+Other Threads:
+
+=>0x00000256fc27d800 (exited) JavaThread "Unknown thread" [_thread_in_vm, id=3368, stack(0x000000872d800000,0x000000872d900000)]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+heap address: 0x0000000084200000, size: 1982 MB, Compressed Oops mode: 32-bit
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 3
+Compressed class space size: 1073741824 Address: 0x0000000100000000
+
+Heap:
+ PSYoungGen      total 36864K, used 634K [0x00000000d6b80000, 0x00000000d9480000, 0x0000000100000000)
+  eden space 31744K, 2% used [0x00000000d6b80000,0x00000000d6c1eb90,0x00000000d8a80000)
+  from space 5120K, 0% used [0x00000000d8f80000,0x00000000d8f80000,0x00000000d9480000)
+  to   space 5120K, 0% used [0x00000000d8a80000,0x00000000d8a80000,0x00000000d8f80000)
+ ParOldGen       total 84992K, used 0K [0x0000000084200000, 0x0000000089500000, 0x00000000d6b80000)
+  object space 84992K, 0% used [0x0000000084200000,0x0000000084200000,0x0000000089500000)
+ Metaspace       used 752K, capacity 4480K, committed 4480K, reserved 1056768K
+  class space    used 76K, capacity 384K, committed 384K, reserved 1048576K
+
+Card table byte_map: [0x00000256fe030000,0x00000256fe410000] byte_map_base: 0x00000256fdc0f000
+
+Marking Bits: (ParMarkBitMap*) 0x00007ff873a4a3e0
+ Begin Bits: [0x000002568f000000, 0x0000025690ef8000)
+ End Bits:   [0x0000025690ef8000, 0x0000025692df0000)
+
+Polling page: 0x00000256fc390000
+
+CodeCache: size=245760Kb used=329Kb max_used=329Kb free=245430Kb
+ bounds [0x0000025680000000, 0x0000025680270000, 0x000002568f000000]
+ total_blobs=58 nmethods=0 adapters=38
+ compilation: enabled
+
+Compilation events (0 events):
+No events
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (10 events):
+Event: 0.032 loading class java/lang/Short
+Event: 0.032 loading class java/lang/Short done
+Event: 0.032 loading class java/lang/Integer
+Event: 0.033 loading class java/lang/Integer done
+Event: 0.033 loading class java/lang/Long
+Event: 0.033 loading class java/lang/Long done
+Event: 0.033 loading class java/lang/NullPointerException
+Event: 0.033 loading class java/lang/NullPointerException done
+Event: 0.033 loading class java/lang/ArithmeticException
+Event: 0.034 loading class java/lang/ArithmeticException done
+
+
+Dynamic libraries:
+0x00007ff743890000 - 0x00007ff7438df000 	C:\Program Files\Java\jre1.8.0_471\bin\javaw.exe
+0x00007ff92d960000 - 0x00007ff92dbc7000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ff92c4b0000 - 0x00007ff92c579000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ff92afa0000 - 0x00007ff92b391000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ff92d800000 - 0x00007ff92d8bb000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ff92cda0000 - 0x00007ff92ce49000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ff92c970000 - 0x00007ff92ca17000 	C:\WINDOWS\System32\sechost.dll
+0x00007ff92cba0000 - 0x00007ff92ccb8000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ff92c2e0000 - 0x00007ff92c4a5000 	C:\WINDOWS\System32\USER32.dll
+0x00007ff92b3a0000 - 0x00007ff92b3c7000 	C:\WINDOWS\System32\win32u.dll
+0x00007ff92d8f0000 - 0x00007ff92d91b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ff92b480000 - 0x00007ff92b5ab000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ff92b3d0000 - 0x00007ff92b473000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ff92a470000 - 0x00007ff92a5bb000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ff912f00000 - 0x00007ff913193000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8037_none_3e092faae333b53b\COMCTL32.dll
+0x00007ff92bf50000 - 0x00007ff92bf81000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ff910850000 - 0x00007ff91086b000 	C:\Program Files\Java\jre1.8.0_471\bin\vcruntime140.dll
+0x00007ff9139f0000 - 0x00007ff9139fc000 	C:\Program Files\Java\jre1.8.0_471\bin\vcruntime140_1.dll
+0x00007ff881a00000 - 0x00007ff881a8e000 	C:\Program Files\Java\jre1.8.0_471\bin\msvcp140.dll
+0x00007ff873270000 - 0x00007ff873b1a000 	C:\Program Files\Java\jre1.8.0_471\bin\server\jvm.dll
+0x00007ff92b760000 - 0x00007ff92b768000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ff9126a0000 - 0x00007ff9126aa000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007ff92d780000 - 0x00007ff92d7f4000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ff923520000 - 0x00007ff923555000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ff91aa40000 - 0x00007ff91aa4b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ff928fd0000 - 0x00007ff928feb000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ff913730000 - 0x00007ff913740000 	C:\Program Files\Java\jre1.8.0_471\bin\verify.dll
+0x00007ff8ff440000 - 0x00007ff8ff46b000 	C:\Program Files\Java\jre1.8.0_471\bin\java.dll
+0x00007ff9102a0000 - 0x00007ff9102b8000 	C:\Program Files\Java\jre1.8.0_471\bin\zip.dll
+0x00007ff928090000 - 0x00007ff9282d2000 	C:\WINDOWS\SYSTEM32\dbghelp.dll
+0x00007ff92cf50000 - 0x00007ff92d2d2000 	C:\WINDOWS\System32\combase.dll
+0x00007ff92ccc0000 - 0x00007ff92cd97000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ff92a3c0000 - 0x00007ff92a465000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+
+VM Arguments:
+jvm_args: -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 
+java_command: com.klef.fsad.exam.ClientDemo
+java_class_path (initial): C:\Users\poorn\Documents\workspace-spring-tools-for-eclipse-4.32.2.RELEASE\LibraryHibernateApp\target\classes;C:\Users\poorn\.m2\repository\org\hibernate\hibernate-core\5.6.15.Final\hibernate-core-5.6.15.Final.jar;C:\Users\poorn\.m2\repository\org\jboss\logging\jboss-logging\3.4.3.Final\jboss-logging-3.4.3.Final.jar;C:\Users\poorn\.m2\repository\net\bytebuddy\byte-buddy\1.12.18\byte-buddy-1.12.18.jar;C:\Users\poorn\.m2\repository\antlr\antlr\2.7.7\antlr-2.7.7.jar;C:\Users\poorn\.m2\repository\org\jboss\spec\javax\transaction\jboss-transaction-api_1.2_spec\1.1.1.Final\jboss-transaction-api_1.2_spec-1.1.1.Final.jar;C:\Users\poorn\.m2\repository\org\jboss\jandex\2.4.2.Final\jandex-2.4.2.Final.jar;C:\Users\poorn\.m2\repository\com\fasterxml\classmate\1.5.1\classmate-1.5.1.jar;C:\Users\poorn\.m2\repository\javax\activation\javax.activation-api\1.2.0\javax.activation-api-1.2.0.jar;C:\Users\poorn\.m2\repository\org\hibernate\common\hibernate-commons-annotations\5.1.2.Final\hibernate-commons-annotations-5.1.2.Final.jar;C:\Users\poorn\.m2\repository\javax\xml\bind\jaxb-api\2.3.1\jaxb-api-2.3.1.jar;C:\Users\poorn\.m2\repository\org\glassfish\jaxb\jaxb-runtime\2.3.1\jaxb-runtime-2.3.1.jar;C:\Users\poorn\.m2\repository\org\glassfish\jaxb\txw2\2.3.1\txw2-2.3.1.jar;C:\Users\poorn\.m2\repository\com\sun\istack\istack-commons-runtime\3.0.7\istack-commons-runtime-3.0.7.jar;C:\Users\poorn\.m2\repository\org\jvnet\staxex\stax-ex\1.8\stax-ex-1.8.jar;C:\Users\poorn\.m2\repository\com\sun\xml\fastinfoset\FastInfoset\1.2.15\FastInfoset-1.2.15.jar;C:\Users\poorn\.m2\repository\com\mysql\mysql-connector-j\8.0.33\mysql-connector-j-8.0.33.jar;C:\Users\poorn\.m2\repository\com\google\protobuf\protobuf-java\3.21.9\protobuf-java-3.21.9.jar;C:\Users\poorn\.m2\repository\javax\persistence\javax.persistence-api\2.2\javax.persistence-api-2.2.jar
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Java\jdk-21
+CLASSPATH=C:\Program Files\Java\jdk-21\bin
+PATH=D:/Full_Stack/tools/sts-4.32.2.RELEASE//plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.9.v20251105-0741/jre/bin/server;D:/Full_Stack/tools/sts-4.32.2.RELEASE//plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_21.0.9.v20251105-0741/jre/bin;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\dotnet\;C:\Program Files\Git\cmd;C:\Program Files\PuTTY\;C:\Program Files\nodejs\;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\poorn\AppData\Local\Programs\Python\Python314\Scripts\;C:\Users\poorn\AppData\Local\Programs\Python\Python314\;C:\Users\poorn\AppData\Local\Programs\Python\Launcher\;C:\Users\poorn\AppData\Local\Microsoft\WindowsApps;C:\Program Files\Java\jdk-21\bin;C:\Users\poorn\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\PostgreSQL\14\bin;C:\Users\poorn\AppData\Local\Programs\mongosh\;C:\Users\poorn\AppData\Local\Programs\Antigravity\bin;C:\Users\poorn\AppData\Roaming\npm;D:\Full_Stack\tools\sts-4.32.2.RELEASE;
+USERNAME=poorn
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 140 Stepping 1, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 11 , 64 bit Build 26100 (10.0.26100.7920)
+
+CPU:total 4 (initial active 4) (2 cores per cpu, 2 threads per core) family 6 model 140 stepping 1, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx
+
+Memory: 4k page, physical 8117024k(592600k free), swap 12652284k(5140k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.471-b09) for windows-amd64 JRE (1.8.0_471-b09), built on Sep 26 2025 05:08:27 by "java_re" with MS VC++ 17.6 (VS2022)
+
+time: Sat May  2 18:33:22 2026
+timezone: India Standard Time
+elapsed time: 0.072429 seconds (0d 0h 0m 0s)
+
